@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Spatial filters and Harris corners</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102743;font-family:Arial,sans-serif;color:#112744}
+article{width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;background:#f5f7fa;position:absolute;inset:0;margin:auto}
+section{height:100%;padding:4.6cqw 5.4cqw;display:none;position:relative}
+section.active{display:block}h1,h2,p,figure{margin:0}h1{font-size:5.1cqw;letter-spacing:-.2cqw;line-height:1.08;margin:2cqw 0 3cqw}
+h2{font-size:3.7cqw;letter-spacing:-.12cqw;line-height:1.1}p{font-size:2.05cqw;line-height:1.36;margin-top:1.6cqw;max-width:77cqw}
+small,figcaption{font-size:1.65cqw;font-weight:bold;color:#00665e}
+.row{display:flex;justify-content:space-between;margin-top:2.6cqw;text-align:center}
+.row img{width:24cqw;display:block;margin:0 auto 1.2cqw}
+figure{flex:1}.pair .row{justify-content:center;gap:5cqw}.pair figure{flex:none}.pair img{width:27cqw}
+.split{padding-top:8cqw}.split>img{position:absolute;right:5.4cqw;top:8.125cqw;width:40cqw}.split>div{width:45cqw}
+.split h2{font-size:3.4cqw;margin:1.5cqw 0}.split p{max-width:40cqw}
+.cover{background:#102743;color:white;padding-top:11cqw}.cover small{color:#70e2d0}
+.cover>img{width:45cqw;top:5.625cqw;right:2cqw}
+footer{position:absolute;bottom:2.3cqw;left:5.4cqw;font-size:1.25cqw;color:#4d6077}
+@page{size:1280px 720px;margin:0}
+@media print{body,article{position:static;width:1280px;height:auto;aspect-ratio:auto;print-color-adjust:exact}
+section{display:block!important;height:720px;break-after:page}section:last-child{break-after:auto}}
+</style>
+<article>
+<section class="active split cover"><div><small>CENG376 Image Processing</small>
+<h1>Spatial filters<br>and Harris<br>corner detection</h1><p>Arda Tacar</p></div>{{COVER}}</section>
+<section><h2>How do filters change a letter’s edge?</h2>
+<p>The mean filter averages nine pixels. Sharpening gives the center pixel a weight of 5 and subtracts its four direct neighbors.</p>
+{{CROPS}}
+<footer>IP Lab, enlarged crops of the same 36 × 36 pixel region</footer></section>
+<section class="split"><div><small>Harris corner detection</small><h2>{{NUM}} grid intersections</h2>
+<p>At a corner, intensity changes in two directions. Harris measures that change in a small window.</p>
+<p>Several nearby peaks can describe one intersection. Grouping them gives one red dot at each of the 25 expected locations.</p></div>{{BOARD}}
+<footer>6 × 6 checkerboard, 1% threshold</footer></section>
+<section class="pair"><h2>A higher threshold hides weaker corners</h2>
+<p>The darker square’s strongest corner reaches only 6.25% of the image’s peak response. It passes the 1% threshold but falls below 10%.</p>
+{{PAIR}}<footer>Each threshold is a percentage of the strongest Harris response in the image.</footer></section>
+<section class="split"><div><small>Sharpened input, 10% threshold</small>
+<h2>All {{COUNT}} corners return</h2>
+<p>Sharpening raises the darker square’s relative peak from 6.25% to 36.02%. Its four corners now pass the same 10% threshold.</p>
+<p>On a photograph, sharpening can also amplify noise. A higher count alone cannot establish accuracy.</p></div>{{RESULT}}
+<footer>IP Lab, two-square contrast experiment with sharpening strength 1</footer></section>
+</article>
+<script>
+const slides=[...document.querySelectorAll('section')];let index=0;
+function step(n){slides[index].classList.remove('active');index=Math.max(0,Math.min(4,index+n));slides[index].classList.add('active')}
+document.onkeydown=e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))step(1);if(['ArrowLeft','PageUp'].includes(e.key))step(-1);if(e.key==='Home')step(-5)};
+document.onclick=e=>step(e.clientX<innerWidth/3?-1:1);
+</script></html>

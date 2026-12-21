@@ -1,57 +1,38 @@
+"""Harris responses and one representative per cluster of nearby peaks."""
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
+from processing import local_image, plot
+
 
 def generate_checkerboard():
-    """Generates a synthetic grid image for corner detection testing."""
-    grid = np.zeros((300, 300), dtype=np.uint8)
-    square_size = 50
-    for i in range(0, 300, square_size):
-        for j in range(0, 300, square_size):
-            if (i // square_size + j // square_size) % 2 == 0:
-                grid[i:i+square_size, j:j+square_size] = 255
-    return cv2.cvtColor(grid, cv2.COLOR_GRAY2BGR)
+    y, x = np.indices((300, 300))
+    grid = np.uint8((x//50 + y//50) % 2 == 0) * 255
+    return cv2.cvtColor(grid, cv2.COLOR_GRAY2RGB)
+
+
+def corners(rgb, percent=1):
+    if not 0 < percent <= 100:
+        raise ValueError("Threshold must be in (0, 100]")
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    r = cv2.cornerHarris(gray.astype(np.float32), blockSize=2, ksize=3, k=0.04)
+    # Compare the original response to a local maximum. Do not count
+    # every pixel of the expanded response as a separate corner.
+    peaks = (r > max(0, r.max()) * (percent / 100)) & (r == cv2.dilate(r, None))
+    # Expand the peak mask by one pixel to merge nearby responses.
+    clusters = cv2.dilate(peaks.astype('uint8'), None)
+    _, _, _, centers = cv2.connectedComponentsWithStats(clusters, connectivity=8)
+    points = np.rint(centers[1:]).astype(int)
+    marked = rgb.copy()
+    for x, y in points:
+        cv2.circle(marked, (int(x), int(y)), 4, (255, 48, 58), -1, cv2.LINE_AA)
+    return marked, points
+
 
 def detect_corners():
-    # Try loading local image, fallback to synthetic checkerboard
-    img = cv2.imread('images/chessboard.jpg')
-    if img is None:
-        print("Local image not found. Using generated grid pattern instead.")
-        img = generate_checkerboard()
+    rgb = local_image('chessboard.jpg', generate_checkerboard)
+    marked, points = corners(rgb)
+    plot([('Original', rgb), (f'Harris ({len(points)} peaks)', marked)], 'corner_output.png')
 
-    # Convert to grayscale ($I = 0.299R + 0.587G + 0.114B$)[cite: 2]
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    gray_float = np.float32(gray)
 
-    # Harris Corner Detector algorithm (k=0.04)[cite: 2]
-    harris_response = cv2.cornerHarris(gray_float, blockSize=2, ksize=3, k=0.04)
-    harris_response = cv2.dilate(harris_response, None)
-
-    # Thresholding and marking corner points in red[cite: 2]
-    result_img = img.copy()
-    threshold = 0.01 * harris_response.max()
-    result_img[harris_response > threshold] = [0, 0, 255] # Red overlay in BGR
-
-    # Display and export visual results[cite: 2]
-    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-    result_rgb = cv2.cvtColor(result_img, cv2.COLOR_BGR2RGB)
-
-    plt.figure(figsize=(10, 5))
-    
-    plt.subplot(1, 2, 1)
-    plt.imshow(img_rgb)
-    plt.title("Original Image")
-    plt.axis("off")
-
-    plt.subplot(1, 2, 2)
-    plt.imshow(result_rgb)
-    plt.title("Detected Corners (Harris)")
-    plt.axis("off")
-
-    plt.tight_layout()
-    plt.savefig("outputs/corner_output.png")
-    print("Output saved to outputs/corner_output.png")
-    plt.show()
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     detect_corners()
