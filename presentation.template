@@ -17,30 +17,51 @@ footer{position:absolute;bottom:2.3cqw;left:5.4cqw;font-size:1.25cqw;color:#4d60
 @page{size:1280px 720px;margin:0}
 @media print{body,article{position:static;width:1280px;height:auto;aspect-ratio:auto;print-color-adjust:exact}
 section{display:block!important;height:720px;break-after:page}section:last-child{break-after:auto}}
+.row{margin-top:5.5cqw}.row img{width:28cqw}.pair .row{margin-top:3cqw}.pair img{width:32cqw}
+figcaption{font-size:2cqw}.cover h1{font-size:4.6cqw}.split h2{font-size:4cqw}
+#answer{font-size:4cqw;color:#00665e;font-weight:bold;margin-top:4cqw}
+#demo{position:absolute;right:5.4cqw;bottom:2cqw;color:#00665e;font-size:1.7cqw;font-weight:bold}
+@media screen{.hidden{visibility:hidden}}
+@media print{#demo,#plain{display:none}}
 </style>
 <article>
 <section class="active split cover"><div><small>CENG376 Image Processing</small>
-<h1>Spatial filters<br>and Harris<br>corner detection</h1><p>Arda Tacar</p></div>{{COVER}}</section>
-<section><h2>How do filters change a letter’s edge?</h2>
-<p>The mean filter averages nine pixels. Sharpening gives the center pixel a weight of 5 and subtracts its four direct neighbors.</p>
-{{CROPS}}
-<footer>IP Lab, enlarged crops of the same 36 × 36 pixel region</footer></section>
-<section class="split"><div><small>Harris corner detection</small><h2>{{NUM}} grid intersections</h2>
-<p>At a corner, intensity changes in two directions. Harris measures that change in a small window.</p>
-<p>Several nearby peaks can describe one intersection. Grouping them gives one red dot at each of the 25 expected locations.</p></div>{{BOARD}}
-<footer>6 × 6 checkerboard, 1% threshold</footer></section>
-<section class="pair"><h2>A higher threshold hides weaker corners</h2>
-<p>The darker square’s strongest corner reaches only 6.25% of the image’s peak response. It passes the 1% threshold but falls below 10%.</p>
-{{PAIR}}<footer>Each threshold is a percentage of the strongest Harris response in the image.</footer></section>
-<section class="split"><div><small>Sharpened input, 10% threshold</small>
-<h2>All {{COUNT}} corners return</h2>
-<p>Sharpening raises the darker square’s relative peak from 6.25% to 36.02%. Its four corners now pass the same 10% threshold.</p>
-<p>On a photograph, sharpening can also amplify noise. A higher count alone cannot establish accuracy.</p></div>{{RESULT}}
-<footer>IP Lab, two-square contrast experiment with sharpening strength 1</footer></section>
+<h1>Can a filter<br>bring back<br>missing corners?</h1><p>Harris corner detection</p><p>Arda Tacar</p></div>{{COVER}}</section>
+<section><h2>One letter, three views</h2>{{CROPS}}</section>
+<section class="split"><div><small>Harris corner detection</small><h2>How many inner intersections?</h2>
+<p id="answer" class="hidden">5 × 5 = {{NUM}}</p></div>
+{{PLAIN}}{{BOARD}}</section>
+<section class="pair"><h2>Which corners disappear first?</h2>{{PAIR}}</section>
+<section class="pair"><h2>Same 10% threshold, different input</h2>{{RESULT}}
+<footer>Two-square experiment with sharpening strength 1</footer><a id="demo" hidden href="/#contrast">Live demo</a></section>
 </article>
 <script>
-const slides=[...document.querySelectorAll('section')];let index=0;
-function step(n){slides[index].classList.remove('active');index=Math.max(0,Math.min(4,index+n));slides[index].classList.add('active')}
-document.onkeydown=e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))step(1);if(['ArrowLeft','PageUp'].includes(e.key))step(-1);if(e.key==='Home')step(-5)};
-document.onclick=e=>step(e.clientX<innerWidth/3?-1:1);
+const slides=[...document.querySelectorAll('section')], answer=document.querySelector('#answer');
+const [plain,marked]=slides[2].querySelectorAll('img');
+plain.id='plain';
+function reveal(show){
+  marked.classList.toggle('hidden',!show);
+  answer.classList.toggle('hidden',!show);
+  plain.classList.toggle('hidden',show);
+}
+let index=0;
+reveal(false);
+function step(n){
+  slides[index].classList.remove('active');
+  index=Math.max(0,Math.min(4,index+n));
+  slides[index].classList.add('active');
+  if(index===2)reveal(false);
+}
+document.onkeydown=e=>{
+  if(e.key===' ' && index===2){e.preventDefault();reveal(answer.classList.contains('hidden'));return}
+  if(['ArrowRight',' ','PageDown'].includes(e.key))step(1);
+  if(['ArrowLeft','PageUp'].includes(e.key))step(-1);
+  if(e.key==='Home')step(-5);
+};
+document.onclick=e=>{
+  if(e.target.closest('a'))return;
+  if(index===2 && answer.classList.contains('hidden'))reveal(true);
+  else step(e.clientX<innerWidth/3?-1:1);
+};
+if(location.protocol==='http:' && location.hostname==='127.0.0.1')document.querySelector('#demo').hidden=false;
 </script></html>

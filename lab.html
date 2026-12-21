@@ -15,7 +15,7 @@ figcaption{font-weight:650;margin-bottom:10px}a{color:#006b63;font-size:14px}
 p{color:#425670;font-size:14px}#error{color:#ad1729}
 @media(max-width:650px){main{grid-template-columns:1fr}nav{justify-content:start}}
 </style>
-<header><h1>Spatial filters and Harris corners</h1><button id="reset">Reset demo</button></header>
+<header><h1>Spatial filters and Harris corners</h1><a href="/slides">Open slides</a><button id="reset">Reset demo</button></header>
 <nav>
 <label>Example<select id="sample"><option>Grid</option><option>Contrast</option><option>Letters</option></select></label>
 <label>Local photo<input id="file" type="file" accept="image/png,image/jpeg"></label>
@@ -23,7 +23,7 @@ p{color:#425670;font-size:14px}#error{color:#ad1729}
 <label>Sharpening strength<select id="strength"><option>0</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
 <label>Harris input<select id="source"><option>Original</option><option>Mean</option><option>Sharpened</option></select></label>
 <label>Threshold (% of peak)<select id="percent"><option>1</option><option>5</option><option>10</option><option>20</option><option>50</option></select></label></nav>
-<section><output aria-live="polite"></output><span id="error" role="alert"></span></section>
+<section id="experiment"><button data-step="0">Original · 1%</button><button data-step="1">Original · 10%</button><button data-step="2">Sharpened · 10%</button><output aria-live="polite"></output><span id="error" role="alert"></span></section>
 <main></main>
 <p>Red dots mark groups of nearby response peaks. Both filters use the original image. Choose the Harris input to compare them.</p>
 <p>JPEG or PNG up to 10 MB and 24 megapixels. The app processes photos locally at up to 900 pixels on the longest side.</p>
@@ -55,6 +55,18 @@ async function update(){
     output.textContent='';el('error').textContent='Check the local server and image size, or reset the demo.';
   }
 }
+function experiment(step){
+  el('sample').value='Contrast';
+  el('file').value='';
+  el('strength').value='1';
+  el('size').value='3';
+  el('source').value=step===2?'Sharpened':'Original';
+  el('percent').value=step===0?'1':'10';
+  update();
+}
+document.querySelectorAll('[data-step]').forEach(button=>{
+  button.onclick=()=>experiment(Number(button.dataset.step));
+});
 document.querySelector('nav').onchange=e=>{
   if(e.target.id==='sample')el('file').value='';
   if(e.target.id==='file' && el('file').files.length)el('sample').selectedIndex=-1;
@@ -64,5 +76,6 @@ el('reset').onclick=()=>{
   document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
   el('strength').value='1';el('file').value='';update();
 };
-update();
+if(location.hash==='#contrast') experiment(0);
+else update();
 </script></html>

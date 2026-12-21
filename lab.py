@@ -57,6 +57,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if self.path == '/slides':
+            return self.reply((ROOT / 'Presentation.html').read_bytes(), 'text/html; charset=utf-8')
         if self.path != '/':
             return self.send_error(404)
         self.reply((ROOT / 'lab.html').read_bytes(), 'text/html; charset=utf-8')

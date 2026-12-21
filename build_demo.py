@@ -28,12 +28,14 @@ def build():
              for im, title in zip((letters, *filters(letters)), ('Original', '3 × 3 mean', 'Sharpened'))]
     html = (ROOT / 'presentation.template').read_text(encoding='utf8')
     replacements = {
-        'COVER': image(marked),
+        'COVER': image(contrast),
         'CROPS': row(crops),
         'BOARD': image(marked),
         'NUM': str(len(points)),
         'PAIR': row([detection(contrast, 1), detection(contrast, 10)]),
-        'RESULT': image(corners(sharp, 10)[0]),
+        'RESULT': row([(corners(contrast, 10)[0], 'Original'),
+                       (corners(sharp, 10)[0], 'Sharpened')]),
+        'PLAIN': image(grid),
         'COUNT': str(len(corners(sharp, 10)[1])),
     }
     for key, value in replacements.items():

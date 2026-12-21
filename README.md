@@ -6,6 +6,14 @@ How does sharpening change which corners a detector keeps? Try the same threshol
 
 ![Local demo showing 25 grid intersections](demo.png)
 
+## Live presentation
+
+On Windows, install Python 3.12 and extract the project first. Double-click **Start.cmd** while online for the first run. It creates a local virtual environment, installs missing dependencies, runs the tests and opens the app. Leave the terminal open. Subsequent launches work offline with dependencies in place.
+
+Choose **Open slides**, then use F11 and the arrow keys. Press Space on slide 3 to reveal the grid detections. On slide 5, **Live demo** opens the working UI. The three shortcuts load the same two squares, first at 1%, then at 10%, then sharpened at 10%. Each shortcut resets any uploaded photo. The server computes each result on demand. Select **Original** under Harris input to reverse the last change.
+
+The standalone HTML and PDF show precomputed results and work without Python. The live demo link appears only when the local server serves the slides.
+
 ## Run locally
 
 Use Python 3.12. Open a terminal in the project folder. On Windows, run these commands without activating the virtual environment.
