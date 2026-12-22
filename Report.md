@@ -31,6 +31,12 @@ The weaker step is half as large. Before clipping, scaling the gradient by one h
 
 On Grid at 1%, the local maximum test alone produced 100 peak pixels. Grouping yielded 25 centers, all matching the expected coordinates with no extra centers. A constant image yielded zero. The [automated checks](test_lab.py) use exact grid coordinates and check the number and side of the retained square corners.
 
+## Noise check
+
+The dim square reached 6.41% of the maximum response after mean filtering, below the 10% cutoff. After sharpening the clean image it reached 36.02%. To check whether more detections always indicate better performance, the program repeats the sharpening experiment on a noisy copy of the same squares.
+
+The presentation builder adds one Gaussian noise sample per pixel to all three channels before sharpening (mean 0, standard deviation 12 intensity levels, NumPy default_rng seed 376). It rounds and clips to 8-bit values. With sharpening strength 1 and a 10% threshold, the clean input produced 8 groups and the noisy input produced 19. With only eight true corners, at least 11 groups cannot be unique correct matches. The result describes one fixed noise realization. Estimating average error would require repeated trials.
+
 ## Limitations and conclusion
 
 Sharpening helped recover the dim square in this controlled experiment. It can also amplify noise or introduce halos. Grouping can merge distinct nearby corners, and a centroid may fall between peak pixels. These synthetic results do not establish performance on photographs. A follow-up study could annotate real scenes and compare precision and recall within a fixed pixel tolerance across noise levels.

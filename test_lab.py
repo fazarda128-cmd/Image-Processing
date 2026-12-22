@@ -27,6 +27,13 @@ class LabTests(unittest.TestCase):
         mean, sharp = filters(img)
         self.assertEqual([int(im[150, 165, 0]) for im in (img, mean, sharp)], [130, 97, 230])
 
+    def test_presentation_measurements(self):
+        from build_demo import noisy_sample, relative_peak
+        original = sample('Contrast')
+        values = [round(relative_peak(im), 2) for im in (original, *filters(original))]
+        self.assertEqual(values, [6.25, 6.41, 36.02])
+        self.assertGreater(len(corners(filters(noisy_sample())[1], 10)[1]), 8)
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             filters(sample('Letters'), 4)
