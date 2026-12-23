@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photographs · Harris Lab</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#10273d;background:#eff3f6;--ink:#0e2236;--teal:#026d63;--aqua:#76ecd5}
+body{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid #ccd6df;border-radius:7px;padding:8px 13px;color:inherit;background:white;font-weight:600}
+button:hover{border-color:#067a6c;color:#05665a}
+button:focus-visible,a:focus-visible{outline:3px solid #139be9;outline-offset:3px}
+header{display:flex;background:var(--ink);color:white;align-items:center;gap:24px;padding:12px 3.5vw}
+header a{color:var(--aqua);font-size:15px;text-decoration:none}
+header strong{letter-spacing:.14em;font-size:13px;margin-right:auto}
+nav{display:flex;gap:5px}
+nav button{color:#e0e8f2;border:0;background:transparent;padding:8px 16px}
+nav button:hover{color:var(--aqua)}
+nav button[aria-pressed=true]{background:var(--aqua);color:var(--ink)}
+main{max-width:1600px;margin:auto;padding:20px 3.5vw}
+h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.04em;line-height:1.16;margin:0}
+.top,.bar,.buttons,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top{margin-bottom:15px}
+.top a{font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,26vw,390px);gap:18px}
+figure,aside{margin:0;border-radius:12px;overflow:hidden;background:white}
+figure{display:flex;flex-direction:column}
+.bar{padding:11px 16px}
+.bar button{border:0;background:#edf2f6;font-size:14px}
+.bar button[aria-pressed=true]{background:#0d655e;color:white}
+.buttons{gap:5px;justify-content:flex-start}
+.stage{background:#091a29;display:flex;align-items:center;justify-content:center;flex:1;min-height:360px;position:relative}
+canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+.stage:fullscreen{height:100vh;cursor:zoom-out}
+#tip{color:#d8e6f1;font-size:14px}
+[hidden]{display:none!important}
+figcaption{padding:12px 16px;color:#435c70;font-size:14px}
+aside{padding:clamp(16px,1.5vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+.kicker{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.metrics strong{display:block;font-size:clamp(34px,3vw,52px);letter-spacing:-.06em;line-height:1.2}
+.metrics div:last-child{color:var(--teal);border-left:1px solid #dce4e9;padding-left:16px}
+.metrics span{font-size:14px}
+p{margin:6px 0 0;line-height:1.5;font-size:15px}
+#explain{color:#37526a}
+.rule{padding-top:14px;border-top:1px solid #dce4e9}
+output{font-size:23px;font-weight:700;color:var(--teal)}
+input{width:100%;margin:10px 0;accent-color:var(--teal)}
+.row button{flex:1;font-size:14px}
+#reset{font-size:13px;background:none;border:0;text-decoration:underline;padding:0;color:var(--teal)}
+footer{font-size:13px;color:#465c70;margin-top:15px}
+#save{background:var(--ink);color:white}
+#error{color:#93221b;font-weight:650}
+@media(min-width:1000px){.layout{min-height:calc(100vh - 215px)}}
+@media(max-width:1050px){.bar{padding:10px}.bar button{padding:8px}.layout{gap:12px}header{gap:12px}}
+@media(max-width:880px){.layout{grid-template-columns:1fr}header{flex-wrap:wrap}nav{width:100%;order:3}nav button{flex:1;padding:8px 5px;font-size:14px}.stage{min-height:48vh}main{padding:14px}.bar .buttons{gap:4px}.bar button{font-size:13px}header strong{font-size:11px}}
+</style>
+<header><a href="/#contrast">← Filter lab</a><strong>HARRIS LAB</strong><nav aria-label="Choose a photo">
+<button data-scene="windows">Windows</button><button data-scene="blackboard">Blackboard</button><button data-scene="keypad">Keypad</button></nav></header>
+<main>
+<div class="top"><h1 id="title">Real photographs</h1><a href="/slides">Open slides</a></div>
+<div class="layout">
+<figure>
+<div class="bar"><div class="buttons" aria-label="Image view">
+<button data-view="photo">Original</button><button data-view="direct">Grayscale Harris</button>
+<button data-view="mask">Mask</button><button data-view="focused">Mask + Harris</button></div>
+<button id="full">Enlarge</button></div>
+<div class="stage" id="stage"><canvas id="view" aria-label="Selected photograph and live corner overlay"></canvas><span id="tip">Loading photo…</span></div>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<aside>
+<div>
+<div class="kicker">Harris detections</div>
+<div class="metrics" aria-live="polite">
+<div><strong id="direct">–</strong><span>Grayscale</span></div>
+<div><strong id="focused">–</strong><span>After masking</span></div>
+</div></div>
+<div class="rule"><b id="target"></b><p id="explain"></p></div>
+<div class="rule">
+<div class="row"><label for="cut"><b>Threshold</b></label><output id="percent" for="cut">20%</output></div>
+<input type="range" min="1" max="100" value="20" id="cut">
+<div class="row"><span style="font-size:13px">Relative to each peak score</span><button id="reset">Reset to 20%</button></div>
+</div>
+<div class="rule">
+<div class="kicker">Live comparison</div>
+<p id="hint"></p>
+<p id="error" role="alert"></p></div>
+<div class="row"><button id="save">Save PNG</button><button id="csv">Points CSV</button></div>
+</aside>
+</div>
+<footer><span>Photo by <a id="credit" target="_blank" rel="noopener"></a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span><span>Gaussian σ 2.5 px · Harris 11 × 11 · k = 0.04</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scenes={
+ windows:['Which corners belong to the glass?','glass panes','The blue glass stands out from the stone. The mask keeps pixels where blue exceeds red by more than 35 levels.','Compare the patterned stone with the glass. Each of the four windows has an upper and a lower pane.'],
+ blackboard:['Where does the writing surface end?','writing surface','The mask keeps dark pixels below gray level 98. Filling the outline removes the chalk marks inside it.','Choose Grayscale Harris at 1% to see the writing. Reset to 20% and choose Mask + Harris for the inner frame.'],
+ keypad:['Can we separate keys from their labels?','key outlines','The black gaps around the keys fall below gray level 30. Filling each outline keeps the key shape and removes its printed label.','Compare the long Enter key and the wide zero key with the smaller keys. Try 50% to see which corners drop out.']
+};
+let scene='windows',mode='focused',ticket=0,results=null,delay;
+const cache={}, canvas=$('view'),ctx=canvas.getContext('2d');
+function draw(){
+ if(!results)return;
+ const pic=mode==='mask'?cache[scene].mask:cache[scene].photo;
+ canvas.width=pic.naturalWidth;canvas.height=pic.naturalHeight;
+ ctx.drawImage(pic,0,0);
+ const pts=results[mode]||[];
+ for(const [x,y] of pts){
+   ctx.beginPath();ctx.arc(x,y,scene==='blackboard'?6:4.5,0,Math.PI*2);
+   ctx.fillStyle='#ff294a';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.6;ctx.stroke();
+ }
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+ const msg={photo:'Original photograph. No markers or filters.',mask:'White regions are kept. The remaining pixels are set to black.',
+ direct:'All Harris peaks from grayscale, shown on the photo.',focused:'All Harris peaks from the mask, shown on the photo.'};
+ $('caption').textContent=(results[mode]?pts.length+' points · ':'')+msg[mode];
+ $('csv').disabled=!results[mode];$('save').disabled=false;
+}
+async function getImage(src){const img=new Image();img.src=src;await img.decode();return img}
+async function refresh(){
+ const id=++ticket,key=scene,threshold=$('cut').value;
+ const [title,label,explain,hint]=scenes[key];
+ $('percent').textContent=threshold+'%';$('title').textContent=title;
+ $('hint').textContent=hint;$('explain').textContent=explain;$('error').textContent='';
+ $('csv').disabled=$('save').disabled=true;
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===key)));
+ try{
+  const res=await fetch('/analyze?scene='+key+'&threshold='+threshold+'&images='+(cache[key]?0:1),{cache:'no-store'});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(!cache[key]){
+    const [photo,mask]=await Promise.all([getImage(data.photo),getImage(data.mask)]);
+    cache[key]={photo,mask,author:data.author,url:data.url};
+  }
+  if(id!==ticket)return;
+  results=data;$('tip').hidden=true;canvas.hidden=false;
+  $('direct').textContent=data.direct.length;$('focused').textContent=data.focused.length;
+  $('target').textContent=data.regions+' '+label;
+  $('credit').textContent=cache[key].author;$('credit').href=cache[key].url;
+  draw();
+ }catch(e){
+  if(id!==ticket)return;
+  results=null;canvas.hidden=true;$('error').textContent='Could not process the photo. Check the local server and photo files.';
+  $('direct').textContent=$('focused').textContent='–';$('caption').textContent='';
+ }
+}
+document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{
+ clearTimeout(delay);scene=b.dataset.scene;mode='focused';$('cut').value=20;
+ results=null;canvas.hidden=true;$('tip').hidden=false;$('caption').textContent='';
+ $('target').textContent='';$('direct').textContent=$('focused').textContent='–';refresh();
+});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{mode=b.dataset.view;draw()});
+$('cut').oninput=()=>{
+ ++ticket;clearTimeout(delay);$('percent').textContent=$('cut').value+'%';
+ $('save').disabled=$('csv').disabled=true;delay=setTimeout(refresh,75);
+};
+$('reset').onclick=()=>{clearTimeout(delay);$('cut').value=20;refresh()};
+$('full').onclick=()=> $('stage').requestFullscreen();
+$('stage').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()};
+function download(url,ext){
+ const a=document.createElement('a');a.href=url;a.download=scene+'-'+mode+'-'+$('cut').value+'pct.'+ext;a.click()
+}
+$('save').onclick=()=>download(canvas.toDataURL('image/png'),'png');
+$('csv').onclick=()=>{
+ const rows=['x,y',...results[mode].map(p=>p.join(','))];
+ download('data:text/csv;charset=utf-8,'+encodeURIComponent(rows.join('\n')),'csv')
+};
+refresh()
+</script>
+</html>

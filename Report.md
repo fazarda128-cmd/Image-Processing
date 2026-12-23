@@ -37,9 +37,35 @@ The dim square reached 6.41% of the maximum response after mean filtering, below
 
 The presentation builder adds one Gaussian noise sample per pixel to all three channels before sharpening (mean 0, standard deviation 12 intensity levels, NumPy default_rng seed 376). It rounds and clips to 8-bit values. With sharpening strength 1 and a 10% threshold, the clean input produced 8 groups and the noisy input produced 19. With only eight true corners, at least 11 groups cannot be unique correct matches. The result describes one fixed noise realization. Estimating average error would require repeated trials.
 
+## Photographs and preprocessing
+
+A second experiment asks which corners belong to a particular structure in a photograph. The [three source photographs](PhotoSources.md) show a stone facade, a school blackboard and a numeric keypad. On the facade, the stone ornaments produce strong responses alongside the glass. On the keypad, the printed symbols compete with the key outlines.
+
+### Method
+
+The photo lab compares the grayscale image with a binary mask. Each scene uses a simple rule chosen for that image. For the glass, blue must exceed red by more than 35 intensity levels. For the writing surface, grayscale intensity must be below 98. For the dark gaps around the keys it must be below 30.
+
+A 5 × 5 morphological closing bridges small gaps. The program fills external contours larger than 3,500 square pixels and rejects contours touching the image border. Filling a key outline suppresses its printed symbol. Filling the writing surface suppresses the chalk. The mask retains the measured outline of each region.
+
+The photo experiment uses a larger neighborhood than the 300 × 300 synthetic examples. Both the grayscale image and the mask receive Gaussian smoothing with σ = 2.5 pixels. Harris uses an 11 × 11 block, a 3 × 3 derivative aperture and k = 0.04. The program keeps local maxima in a 15 × 15 neighborhood above 20% of each input's own peak and combines connected peak pixels. Every retained point appears on the photo. The detector never receives reference locations or a requested number of corners.
+
+### Measured results
+
+| Target | Grayscale peaks | Mask peaks | Reference corners matched |
+| --- | ---: | ---: | ---: |
+| 8 blue panes in 4 windows | 203 | 32 | 32 of 32 |
+| 1 inner writing surface | 10 | 4 | 4 of 4 |
+| 18 keys including the wide zero and tall Enter | 31 | 72 | 72 of 72 |
+
+The [location tests](test_photos.py) compare each masked result to approximate corners marked by hand in source pixels. The test requires one distinct detection per reference, a Euclidean distance of at most 12 pixels and no extra detections. This tolerance allows for rounded keys and for Harris maxima just inside an edge. A translation test checks that the detections move when the board moves.
+
+At 50%, the masked keypad drops from 72 detections to 62. At 1%, the unmasked blackboard produces 129 responses, including details of the writing. These are local changes in brightness. The detector does not read text or recognize an object category.
+
+The color and intensity rules were chosen and evaluated on the same three photographs. These results demonstrate the effect of preprocessing on those examples only. Different lighting, material, scale or color can cause a mask to miss or merge objects. A broader evaluation would require separate labeled photographs and fixed rules.
+
 ## Limitations and conclusion
 
-Sharpening helped recover the dim square in this controlled experiment. It can also amplify noise or introduce halos. Grouping can merge distinct nearby corners, and a centroid may fall between peak pixels. These synthetic results do not establish performance on photographs. A follow-up study could annotate real scenes and compare precision and recall within a fixed pixel tolerance across noise levels.
+Sharpening helped recover the dim square in this controlled experiment. It can also amplify noise or introduce halos. Grouping can merge distinct nearby corners, and a centroid may fall between peak pixels. On the photographed scenes, isolating the target before Harris reduced responses on unrelated textures and exposed more key corners. The target definition determines which detections count as useful.
 
 ## References
 

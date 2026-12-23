@@ -4,7 +4,9 @@ How does sharpening change which corners a detector keeps? Try the same threshol
 
 [Five-slide presentation](Presentation.pdf) · [Project report](Report.md)
 
-![Local demo showing 25 grid intersections](demo.png)
+![Harris detections on the eight glass panes of De Bazel](demo.png)
+
+Photo by Slaunger, with Harris markers. [Photo sources and CC BY-SA 4.0 credits](PhotoSources.md).
 
 ## Live presentation
 
@@ -15,6 +17,23 @@ Choose **Open slides**, then use F11 and the arrow keys. Press **Space** on slid
 To repeat the noise test, choose **Save noisy input** on slide 5. Open **Live demo**, choose **Sharpened · 10%**, then load the downloaded PNG with **Local photo**. The noisy input produces 19 groups instead of 8.
 
 The standalone HTML and PDF show precomputed results and work without Python. The live demo link appears only when the local server serves the slides.
+
+## Real photographs
+
+After the two-square experiment, open **Real photos**. Choose **Windows**, **Blackboard** or **Keypad**. Each opens at 20% with the masked detections superimposed on the photograph.
+
+1. Choose **Original** to point out the target.
+2. Choose **Grayscale Harris** to see responses on other textures. On the blackboard, try 1% to see chalk details and then reset to 20%.
+3. Choose **Mask** to see the regions selected by color or intensity. Choose **Mask + Harris** to see the peaks on the photo.
+4. Use **Enlarge** for a projector. Press Esc to return. **Save PNG** exports the current view and **Points CSV** lists every detection in source-image coordinates.
+
+| Scene | Target at 20% | Reference check |
+| --- | --- | --- |
+| Windows | 4 windows with 2 panes each | 32 of 32 pane corners |
+| Blackboard | Inner boundary of the writing surface | 4 of 4 corners |
+| Keypad | 18 keys | 72 of 72 corners |
+
+These checks use the three bundled photographs with scene-specific masks and a 12-pixel tolerance. See [method and limitations](Report.md#photographs-and-preprocessing). [photo_lab.py](photo_lab.py) computes the detections. Only [test_photos.py](test_photos.py) contains reference coordinates. The filter lab still accepts ordinary local uploads.
 
 ## Run locally
 
@@ -34,7 +53,7 @@ python3 -m venv .venv
 .venv/bin/python lab.py
 ```
 
-The local server opens a browser. If the browser stays closed, open the address printed in the terminal. Keep the terminal open during the demo and press Ctrl+C to stop. The three examples and all image processing work offline after installation. Photos stay on this computer. The tool accepts JPEG and PNG up to 10 MB and 24 megapixels and processes a preview up to 900 pixels per side.
+The local server opens a browser. If the browser stays closed, open the address printed in the terminal. Keep the terminal open during the demo and press Ctrl+C to stop. The three synthetic examples, bundled photos and all image processing work offline after installation. Photos stay on this computer. The tool accepts JPEG and PNG up to 10 MB and 24 megapixels and processes a preview up to 900 pixels per side.
 
 ## Reproduce the experiment
 

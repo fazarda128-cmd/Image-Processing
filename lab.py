@@ -2,6 +2,8 @@
 import base64
 import json
 import webbrowser
+from urllib.parse import parse_qs, urlsplit
+from photo_lab import SOURCES, analyze
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import BytesIO
 from PIL import Image, ImageOps
@@ -57,6 +59,23 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        url = urlsplit(self.path)
+        if url.path == '/photos':
+            return self.reply((ROOT / 'photos.html').read_bytes(), 'text/html; charset=utf-8')
+        if url.path == '/analyze':
+            try:
+                query = parse_qs(url.query)
+                name, threshold = query['scene'][0], int(query['threshold'][0])
+                result, rgb, mask = analyze(name, threshold)
+                if query.get('images') == ['1']:
+                    filename, author, title = SOURCES[name]
+                    result.update(photo='data:image/jpeg;base64,' + base64.b64encode(
+                        (ROOT / filename).read_bytes()).decode(),
+                        mask=png(cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)),
+                        author=author, url='https://commons.wikimedia.org/wiki/File:' + title)
+                return self.reply(json.dumps(result).encode(), 'application/json')
+            except (KeyError, ValueError, OSError, cv2.error):
+                return self.send_error(400)
         if self.path == '/slides':
             return self.reply((ROOT / 'Presentation.html').read_bytes(), 'text/html; charset=utf-8')
         if self.path != '/':

@@ -14,8 +14,9 @@ img{display:block;width:100%;height:clamp(150px,29vh,460px);object-fit:contain}
 figcaption{font-weight:650;margin-bottom:10px}a{color:#006b63;font-size:14px}
 p{color:#425670;font-size:14px}#error{color:#ad1729}
 @media(max-width:650px){main{grid-template-columns:1fr}nav{justify-content:start}}
+.photos{background:#102743;color:white;font-size:16px;text-decoration:none;border-radius:7px;padding:10px 16px} .photos:hover{background:#006b63}
 </style>
-<header><h1>Spatial filters and Harris corners</h1><a href="/slides">Open slides</a><button id="reset">Reset demo</button></header>
+<header><h1>Spatial filters and Harris corners</h1><a href="/slides">Open slides</a><a class="photos" href="/photos">Real photos →</a><button id="reset">Reset demo</button></header>
 <nav>
 <label>Example<select id="sample"><option>Grid</option><option>Contrast</option><option>Letters</option></select></label>
 <label>Local photo<input id="file" type="file" accept="image/png,image/jpeg"></label>
