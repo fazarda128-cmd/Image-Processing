@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noise test | Harris corner detection</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1380px;padding:20px 3%;background:#f3f6fa;color:#102743;font:16px system-ui}
+header,nav,.bar,.key{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+header,.bar{justify-content:space-between}
+a{font-weight:600;color:#006760}
+h1{font-size:clamp(23px,2.4vw,36px);margin:12px 0}
+h2{font-size:19px;margin:0}p{margin:5px 0 12px;color:#41556c}
+nav{background:#102743;padding:12px 18px;border-radius:10px;color:white}
+select,button{font:inherit;color:#102743;border-radius:6px;border:none;padding:6px 10px;background:white}
+button{background:#74e8d5;cursor:pointer;font-weight:650}select{margin-left:6px}
+#status{margin-left:auto;color:#a4f6e8}
+.key{margin:12px 0;font-weight:600;font-size:15px}
+.good{color:#006c5b}.extra{color:#b52c1c}.miss{color:#775000}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+figure{margin:0;background:white;border-radius:10px;min-width:0;padding:12px}
+canvas{width:100%;display:block;margin:8px 0;border-radius:4px}
+figcaption{font-size:clamp(13px,1.18vw,17px);font-weight:600;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+section{margin-top:14px;background:white;padding:12px 16px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:5px;text-align:right;border-bottom:1px solid #d9e2ed}
+th:first-child{text-align:left}tbody th{font-weight:500}
+tbody tr:last-child{color:#00685f;background:#e6f9f5}
+small{color:#41556c}footer{margin-top:12px}
+@media(min-width:901px) and (max-height:900px){
+body{padding-block:10px}h1{margin:5px 0 9px;font-size:clamp(21px,2vw,29px)}
+nav{padding:8px 14px}.key{margin:8px 0}figure{padding:9px}
+canvas{max-width:clamp(185px,calc(100vh - 491px),320px);margin:5px auto}
+section{margin-top:10px;padding:8px 12px}th,td{padding:3px 5px}
+footer{margin-top:6px}figcaption{font-size:clamp(12px,1.12vw,16px)}
+}
+@media(max-width:900px){main{grid-template-columns:repeat(2,1fr)}#status{margin-left:0}}
+@media(max-width:530px){main{grid-template-columns:1fr}table{font-size:13px}section{padding:8px}td,th{padding:4px 2px}}
+</style>
+<header><strong>CENG376 &nbsp; / &nbsp; HARRIS CORNERS</strong><a href="/#contrast">← Filter lab</a></header>
+<h1>Does smoothing before sharpening reduce false detections?</h1>
+<nav aria-label="Noise settings">
+<label>Noise σ<select id="sigma"><option>0</option><option>6</option><option selected>12</option><option>18</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<button id="reset">Slide 5 example</button>
+<span id="status" role="status"></span>
+</nav>
+<div class="key">
+<span class="good">● Matched</span><span class="extra">× Extra</span><span class="miss">□ Missed</span>
+<small>8 known corners · 5 px tolerance · Harris threshold 10% of each image’s peak</small>
+</div>
+<main></main>
+<section>
+<div class="bar"><h2>Average per image</h2><small id="batch"></small></div>
+<table><thead><tr><th scope="col">Input</th><th scope="col">Matched / 8</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+<tbody></tbody></table>
+</section>
+<footer><small>Each method uses the same noisy image for a given seed. The last method applies a 3 × 3 mean before sharpening at strength 1. Results apply to these two squares.</small></footer>
+<script>
+const el = id => document.getElementById(id);
+const main = document.querySelector('main'), body = document.querySelector('tbody');
+for(let n=376; n<396; n++) el('seed').add(new Option(n,n));
+function mark(ctx,x,y,kind){
+  ctx.beginPath();
+  if(kind==='matched') ctx.arc(x,y,4.5,0,Math.PI*2);
+  if(kind==='extra'){
+    ctx.moveTo(x-3,y-3);ctx.lineTo(x+3,y+3);
+    ctx.moveTo(x+3,y-3);ctx.lineTo(x-3,y+3);
+  }
+  if(kind==='missed') ctx.rect(x-5,y-5,10,10);
+  ctx.lineWidth=4;ctx.strokeStyle='#081624';ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle={matched:'#38ffe0',extra:'#ff634d',missed:'#ffcd32'}[kind];
+  if(kind==='matched'){ctx.fillStyle=ctx.strokeStyle;ctx.fill()}
+  else ctx.stroke();
+}
+async function view(item){
+  const img=new Image();
+  img.src=item.image;await img.decode();
+  const fig=document.createElement('figure'), heading=document.createElement('h2');
+  const canvas=document.createElement('canvas'), cap=document.createElement('figcaption');
+  heading.textContent=item.name;
+  canvas.width=img.width;canvas.height=img.height;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(img,0,0);
+  for(const key of ['extra','missed','matched']){
+    for(const [x,y] of item[key]) mark(ctx,x,y,key);
+  }
+  for(const key of ['matched','extra','missed']){
+    const span=document.createElement('span');
+    span.textContent=item[key].length+' '+key;
+    span.className=key==='matched'?'good':key==='missed'?'miss':key;
+    cap.append(span);
+  }
+  fig.append(heading,canvas,cap);
+  return fig;
+}
+let version=0;
+async function refresh(){
+  const current=++version, sigma=el('sigma').value, seed=el('seed').value;
+  el('status').textContent='Calculating…';
+  main.replaceChildren();body.replaceChildren();el('batch').textContent='';
+  try{
+    const response=await fetch('/noise/results?'+new URLSearchParams({sigma,seed}));
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    const figures=await Promise.all(data.examples.map(view));
+    if(current!==version) return;
+    main.replaceChildren(...figures);
+    for(const [method,values] of Object.entries(data.averages)){
+      const row=body.insertRow(), name=document.createElement('th');
+      name.scope='row';name.textContent=method;row.append(name);
+      for(const v of values) row.insertCell().textContent=v.toFixed(2);
+    }
+    el('batch').textContent='σ = '+sigma+' · 20 trials · seeds 376–395';
+    el('status').textContent='Showing seed '+seed+' at σ = '+sigma;
+  }catch(e){
+    if(current===version) el('status').textContent='Check the local server and try again.';
+  }
+}
+el('reset').onclick=()=>{el('sigma').value=12;el('seed').value=376;refresh()};
+el('sigma').onchange=el('seed').onchange=refresh;
+refresh();
+</script>
+</html>

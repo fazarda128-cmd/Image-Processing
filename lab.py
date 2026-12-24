@@ -3,6 +3,7 @@ import base64
 import json
 import webbrowser
 from urllib.parse import parse_qs, urlsplit
+import noise_study as study
 from photo_lab import SOURCES, analyze
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import BytesIO
@@ -19,11 +20,7 @@ def sample(name):
     if name == 'Letters':
         return generate_sample_image()
     if name == 'Contrast':
-        # Two squares, equal size and different contrast on the same background.
-        img = np.full((300, 300, 3), 30, np.uint8)
-        img[95:205, 25:135] = 230
-        img[95:205, 165:275] = 130
-        return img
+        return study.contrast()
     raise ValueError('Unknown example')
 
 
@@ -60,6 +57,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if url.path == '/noise':
+            return self.reply((ROOT / 'noise.html').read_bytes(), 'text/html; charset=utf-8')
+        if url.path == '/noise/results':
+            try:
+                query = parse_qs(url.query)
+                sigma = int(query['sigma'][0])
+                seed = int(query['seed'][0])
+                if sigma not in study.LEVELS or seed not in study.SEEDS:
+                    return self.send_error(400)
+            except (KeyError, ValueError):
+                return self.send_error(400)
+            data = study.noisy_sample(sigma, seed)
+            examples = [dict(name=name, image=png(image), **result)
+                        for name, image, result in study.evaluate(data)]
+            result = dict(examples=examples, averages=study.averages(sigma))
+            return self.reply(json.dumps(result).encode(), 'application/json')
         if url.path == '/photos':
             return self.reply((ROOT / 'photos.html').read_bytes(), 'text/html; charset=utf-8')
         if url.path == '/analyze':

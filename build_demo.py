@@ -2,6 +2,7 @@
 import re
 import cv2
 import numpy as np
+from noise_study import noisy_sample
 from lab import ROOT, sample, png, filters, corners
 
 
@@ -13,12 +14,6 @@ def scores(rgb):
 def relative_peak(rgb):
     response = scores(rgb)
     return 100 * float(response[:, 150:].max()) / float(response.max())
-
-
-def noisy_sample():
-    # Shared intensity perturbation across RGB channels, with 8-bit saturation.
-    noise = np.random.default_rng(376).normal(0, 12, (300, 300, 1))
-    return np.clip(np.rint(sample('Contrast') + noise), 0, 255).astype(np.uint8)
 
 
 def build():

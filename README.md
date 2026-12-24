@@ -4,6 +4,19 @@ How does sharpening change which corners a detector keeps? Try the same threshol
 
 [Five-slide presentation](Presentation.pdf) · [Project report](Report.md)
 
+## Project contribution
+
+**Does a mean filter before sharpening prevent false corners?** Slide 5 shows 19 detections for eight corners. The [noise experiment](noise_study.py) checks **where** the points land. OpenCV supplies the Harris detector. This project compares four processing choices on identical inputs, matches detections to known positions and measures the trade-off between extra and missed corners.
+
+Open **Start.cmd → Noise test** or choose **Live demo → Noise test** on slide 5. Keep σ at 12 and switch the seed from 376 to 377.
+
+| Noise sample | Sharpen only | 3 × 3 mean then sharpen |
+|---|---|---|
+| 376 (slide 5) | 8 matched, 11 extra | 8 matched, 0 extra |
+| 377 | 8 matched, 10 extra | 7 matched, 0 extra |
+
+With the second sample, smoothing removes the extra detections but loses one real corner. The table in the app averages 20 samples at the selected noise level. [Experimental design and results](Report.md#paired-noise-experiment) · [All 320 measurements](noise_results.csv) · [Matching tests](test_noise.py)
+
 ![Harris detections on the eight glass panes of De Bazel](demo.png)
 
 Photo by Slaunger, with Harris markers. [Photo sources and CC BY-SA 4.0 credits](PhotoSources.md).

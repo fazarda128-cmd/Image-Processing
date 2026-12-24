@@ -35,7 +35,30 @@ On Grid at 1%, the local maximum test alone produced 100 peak pixels. Grouping y
 
 The dim square reached 6.41% of the maximum response after mean filtering, below the 10% cutoff. After sharpening the clean image it reached 36.02%. To check whether more detections always indicate better performance, the program repeats the sharpening experiment on a noisy copy of the same squares.
 
-The presentation builder adds one Gaussian noise sample per pixel to all three channels before sharpening (mean 0, standard deviation 12 intensity levels, NumPy default_rng seed 376). It rounds and clips to 8-bit values. With sharpening strength 1 and a 10% threshold, the clean input produced 8 groups and the noisy input produced 19. With only eight true corners, at least 11 groups cannot be unique correct matches. The result describes one fixed noise realization. Estimating average error would require repeated trials.
+The presentation builder adds one Gaussian noise sample per pixel to all three channels before sharpening (mean 0, standard deviation 12 intensity levels, NumPy default_rng seed 376). It rounds and clips to 8-bit values. With sharpening strength 1 and a 10% threshold, the clean input produced 8 groups and the noisy input produced 19. Counting groups alone cannot show whether Harris found all eight corners. The next experiment checks their locations.
+
+## Paired noise experiment
+
+The project extends the single example on slide 5 by testing a processing sequence and measuring its errors. OpenCV computes the Harris response throughout. The question is whether a 3 × 3 mean filter can suppress noise before sharpening without erasing weak corners.
+
+For each noise standard deviation (0, 6, 12, 18), the [experiment](noise_study.py) uses seeds 376 through 395. Each seed supplies the **same image to all four methods**. The zero-noise inputs are identical controls. The combined method sharpens the output of the mean filter. Sharpening strength stays at 1 and the relative threshold stays at 10% of each processed image’s peak.
+
+The reference points are the centers of the corner pixels of the two filled squares, at x = 25, 134, 165, 274 and y = 95, 204. After detection, the nearest point within five pixels of each reference earns one match. The search circles do not overlap. Additional points count as extras, including duplicate detections. A reference with no match counts as missed. This tolerance allows small shifts caused by filtering and grouping.
+
+**Average counts per image at σ = 12**
+
+| Input | Matched out of 8 | Extra | Missed |
+|---|---:|---:|---:|
+| Original | 4.20 | 0.00 | 3.80 |
+| Mean only | 4.10 | 0.00 | 3.90 |
+| Sharpen only | 7.85 | 12.55 | 0.15 |
+| Mean then sharpen | 7.80 | 0.00 | 0.20 |
+
+At seed 376, all eight corners survived both sharpening methods. Smoothing first removed the 11 extra detections. Seed 377 illustrates the cost. Sharpening alone found all eight with ten extras. Smoothing first found seven with no extras. Across the 20 trials, the combined method missed four corners out of 160 compared with three for sharpening alone.
+
+At σ = 18, the combined method still produced an average of 0.25 extras per image. All observations use the same two squares. A change in scene geometry, matching radius or relative threshold could change the comparison. These measurements cannot establish performance on real photographs.
+
+To reproduce the [CSV](noise_results.csv), run `python noise_study.py > repeat.csv` from a terminal in the project folder. The recorded run used OpenCV 5.1.0 and NumPy 2.3.5. The app recalculates the measurements locally. [Tests](test_noise.py) cover duplicates, the tolerance boundary, the clean control and the noisy example.
 
 ## Photographs and preprocessing
 
