@@ -30,47 +30,49 @@ button,a{font:inherit;cursor:pointer;color:var(--teal);font-weight:bold;backgrou
 button:hover,a:hover{color:#086dba}
 .dark a,.dark button{color:var(--mint)}
 button:focus-visible,a:focus-visible{outline:.18cqw solid #ed754a;outline-offset:.32cqw}
-.hero{display:grid;grid-template-columns:47% 49%;gap:4%;align-items:center;margin-top:5.5cqw}
+.hero{display:grid;grid-template-columns:47% 49%;gap:4%;align-items:center;margin-top:4.2cqw}
 .hero figure{background:#1e1e1e;padding:3cqw 0 2cqw}
 .hero figcaption{display:flex;justify-content:space-around;font-size:1.55cqw;color:#e2e7ec}
-.hero .question{font-size:2.3cqw;letter-spacing:-.02em;max-width:38cqw}
+.hero .question,.hero .purpose{font-size:2.05cqw;letter-spacing:-.015em;max-width:40cqw}
+.hero .purpose{color:var(--mint);margin-top:1.25cqw;font-weight:600}
 .hero .setup{font-size:1.72cqw;margin-top:1.4cqw}
 .byline{font-size:1.95cqw;color:white}
-.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw;margin-top:2.2cqw}
-.triplet img{height:15.7cqw;object-fit:cover;object-position:center 48%}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw;margin-top:1.45cqw}
+.triplet img{height:14.7cqw;object-fit:cover;object-position:center 48%}
 .triplet h3{margin:1.3cqw 0 .55cqw}
 .triplet p{font-size:1.8cqw}
 .triplet figure{min-width:0}
 .triplet figcaption strong{font-size:2.15cqw}
 .triplet .sample{font-size:1.72cqw;margin-top:1.3cqw;color:var(--teal);font-weight:700}
-.calc{display:flex;align-items:center;justify-content:space-between;font-size:1.69cqw;gap:1cqw;margin-top:1.85cqw;border-top:1px solid #b2c4cc;padding-top:1cqw}
-#details{position:absolute;top:33.3cqw;bottom:6.3cqw;left:4.5cqw;right:4.5cqw;background:var(--paper);padding:1.3cqw 0;border-top:2px solid var(--teal)}
+.calc{display:flex;align-items:center;justify-content:space-between;font-size:1.69cqw;gap:1cqw;margin-top:1.2cqw;border-top:1px solid #b2c4cc;padding-top:1cqw}
+#details{position:absolute;top:31.7cqw;bottom:6.3cqw;left:4.5cqw;right:4.5cqw;background:var(--paper);padding:1.3cqw 0;border-top:2px solid var(--teal)}
 #details p{font-size:1.8cqw;margin:.4cqw 0}
 #details[hidden],[hidden]{display:none!important}
 .board{display:grid;grid-template-columns:34cqw 1fr;gap:4cqw;margin-top:2.1cqw;align-items:center}
 .board img{width:34cqw}
-.explain{display:grid;gap:1.35cqw}
+.explain{display:grid;gap:1.05cqw}
 .explain h3{color:var(--teal);margin-bottom:.35cqw}
 .explain p{font-size:1.81cqw}
 #answer{font-size:2.2cqw;font-weight:bold;color:var(--teal)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.3cqw;margin-top:1.8cqw}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.3cqw;margin-top:1.2cqw}
 .pair h3{margin-bottom:.8cqw;font-size:2.13cqw}
 .pair p{font-size:1.75cqw;margin-top:.9cqw}
-.pair img{width:100%}
+.pair img{width:100%;height:19.6cqw;object-fit:cover}
 #compare{font-size:1.53cqw}
-.last{display:grid;grid-template-columns:48% 48%;gap:4%;margin-top:1.85cqw;align-items:center}
+.last{display:grid;grid-template-columns:48% 48%;gap:4%;margin-top:1.15cqw;align-items:center}
 .last table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.93cqw}
-th,td{padding:1.03cqw 0;border-bottom:1px solid #bfcdce}
+th,td{padding:.84cqw 0;border-bottom:1px solid #bfcdce}
 th{font-size:1.47cqw;color:var(--muted)}
 th:not(:first-child),td:not(:first-child){text-align:right}
 .last p{margin-top:1cqw;font-size:1.78cqw}
 .last tr:last-child{font-weight:bold;color:var(--teal)}
 .test{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;margin-top:1.1cqw}
+.test img{height:16.15cqw;object-fit:contain;background:#1e1e1e}
 .test figcaption{font-size:1.64cqw;font-weight:bold;margin-top:.7cqw}
 #demo{background:var(--teal);padding:.6cqw 1.6cqw;color:white;text-decoration:none}
 #demo:hover{background:#00504b}
 #save{font-size:1.42cqw}
-@media screen{section.active{animation:appear .18s ease-out}}
+@media screen{section:has(#details:not([hidden])) :is(.triplet figcaption,.calc){visibility:hidden}section.active{animation:appear .18s ease-out}}
 @keyframes appear{from{opacity:.72}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){section.active{animation:none}}
 @page{size:1280px 720px;margin:0}
@@ -86,21 +88,21 @@ section #answer,section #marked{display:block!important}
 <header>CENG376 &nbsp; Image Processing<span>01 / 05</span></header>
 <div class="hero">
 <div><h1>Spatial filters<br>and Harris<br>corner detection</h1>
-<p class="question">Can sharpening recover corners that a detector misses?</p></div>
+<p class="question">I tested how image filters affect the corners that Harris detects.</p><p class="purpose">Can sharpening help Harris find the corners it misses?</p></div>
 <div><figure><img src="{{INPUT}}" alt="Two equal squares, one brighter than the other">
 <figcaption><span>Intensity 230</span><span>Intensity 130</span></figcaption></figure>
-<p class="setup">Both squares measure <b>110 × 110 pixels</b> on a background of 30. The left square has twice the contrast of the right square.</p></div>
+<p class="setup">Both squares measure <b>110 × 110 pixels</b>. I can check all <b>eight corners</b> because I know their positions. The left square has twice the contrast of the right one.</p></div>
 </div>
 <footer><span class="byline">Arda Tacar</span><span>Python &nbsp; / &nbsp; OpenCV &nbsp; / &nbsp; NumPy</span></footer>
 </section>
 <section>
 <header>Spatial filtering<span>02 / 05</span></header>
 <h2>How filters change an edge</h2>
-<p>Both filters start from the original image. Look at the white stroke of the letter P.</p>
+<p>I applied each filter separately to the same image. The white edge of the letter P shows the difference.</p>
 <div class="triplet">
-<figure><img src="{{A}}" alt="Original letter P"><figcaption><h3>Original</h3><p>The white stroke meets the blue background at a sharp edge.</p></figcaption></figure>
-<figure><img src="{{B}}" alt="Mean-filtered letter P"><figcaption><h3>3 × 3 mean</h3><p>Averaging nine pixels smooths the transition across the edge.</p></figcaption></figure>
-<figure><img src="{{C}}" alt="Sharpened letter P"><figcaption><h3>Sharpening</h3><p>Subtracting the four neighbors from five times the center value increases local contrast.</p></figcaption></figure>
+<figure><img src="{{A}}" alt="Original letter P"><figcaption><h3>Original</h3><p>The pixels change quickly from white to blue. This sharp edge gives us a starting point for comparison.</p></figcaption></figure>
+<figure><img src="{{B}}" alt="Mean-filtered letter P"><figcaption><h3>3 × 3 mean</h3><p>The mean filter averages nine pixels. It blends the white and blue pixels, so the edge looks softer.</p></figcaption></figure>
+<figure><img src="{{C}}" alt="Sharpened letter P"><figcaption><h3>Sharpening</h3><p>The filter gives more weight to the center pixel and subtracts its four neighbors. This makes the edge stand out.</p></figcaption></figure>
 </div>
 <div class="calc"><span>One pixel on the dim square’s edge</span><b>Original {{AVAL}}</b><b>Mean {{BVAL}}</b><b>Sharpened {{CVAL}}</b></div>
 <div id="details" hidden><h3>Pixel (165, 150) on the dim square</h3>
@@ -116,21 +118,21 @@ section #answer,section #marked{display:block!important}
 <div class="board">
 <div><img id="plain" src="{{PLAIN}}" alt="Six by six checkerboard"><img id="marked" hidden src="{{BOARD}}" alt="25 detected intersections"></div>
 <div class="explain">
-<div><h3>Measure changes in brightness</h3><p>A flat patch changes little when shifted. An edge changes mainly in one direction. A corner changes strongly in two directions.</p></div>
-<div><h3>Score each neighborhood</h3><p>Harris combines horizontal and vertical gradients into a matrix M. A strong positive score suggests a corner.</p></div>
-<div><h3>Group nearby peaks</h3><p>At a 1% threshold, the grid produces {{RAW}} local peak pixels. Nearby peaks form one group per intersection.</p></div>
+<div><h3>Measure changes in brightness</h3><p>In a flat area, brightness hardly changes. At an edge, it changes mainly in one direction. At a corner, it changes sharply in two directions.</p></div>
+<div><h3>Score each neighborhood</h3><p>Harris measures these changes in a small window and combines them in a matrix M. A high positive score suggests a corner.</p></div>
+<div><h3>Group nearby peaks</h3><p>Several pixels can point to the same corner. At a 1% threshold, my program groups {{RAW}} peak pixels and marks each intersection once.</p></div>
 <div id="guess"><button id="reveal">How many intersections?</button></div>
-<div id="answer" hidden>5 × 5 = {{NUM}} verified positions</div>
+<div id="answer" hidden>Harris found all {{NUM}} inner intersections (5 × 5).</div>
 </div></div>
 <footer><span>Harris score &nbsp; <b>R = det(M) − 0.04 × trace(M)²</b></span><span>3 × 3 Sobel gradients &nbsp; / &nbsp; 2 × 2 window</span></footer>
 </section>
 <section class="dark">
 <header>Contrast experiment<span>04 / 05</span></header>
 <h2>Why do four corners disappear?</h2>
-<p>Harris keeps local peaks above a chosen percentage of the image’s strongest response.</p>
+<p>I changed only the threshold. Harris keeps peaks above a percentage of the highest score.</p>
 <div class="pair">
-<figure><h3>1% threshold &nbsp; <b>{{LOWN}} corners</b></h3><img src="{{LOW}}" alt="Both squares have red corner markers"><p>The dim square reaches <b>{{PEAK}}%</b> of the strongest response, so all four of its corners pass.</p></figure>
-<figure><h3>10% threshold &nbsp; <b>{{HIGHN}} corners</b></h3><img src="{{HIGH}}" alt="Only the bright square has red corner markers"><p>The same <b>{{PEAK}}%</b> now falls below the cutoff. Only the brighter square keeps its markers.</p></figure>
+<figure><h3>1% threshold &nbsp; <b>{{LOWN}} corners</b></h3><img src="{{LOW}}" alt="Both squares have red corner markers"><p>The darker square reaches <b>{{PEAK}}%</b> of the top score. That exceeds 1%, so Harris finds all eight corners.</p></figure>
+<figure><h3>10% threshold &nbsp; <b>{{HIGHN}} corners</b></h3><img src="{{HIGH}}" alt="Only the bright square has red corner markers"><p>When I raise the threshold to 10%, <b>{{PEAK}}%</b> falls below it. Only the brighter square passes.</p></figure>
 </div>
 <footer><span id="why">Contrast above background &nbsp; <b>230 − 30 = 200</b> &nbsp; versus &nbsp; <b>130 − 30 = 100</b></span>
 <button id="compare">Why {{PEAK}}%?</button></footer>
@@ -138,19 +140,19 @@ section #answer,section #marked{display:block!important}
 <section>
 <header>Results and limitations<span>05 / 05</span></header>
 <h2>Sharpening recovers the four weak corners</h2>
-<p>At the same 10% setting, the dim square’s relative peak rises from <b>{{PEAK}}%</b> to <b>{{NEW}}%</b>.</p>
+<p>I kept the threshold at 10%. Sharpening raised the darker square’s relative score from <b>{{PEAK}}%</b> to <b>{{NEW}}%</b>, so Harris found all eight corners again.</p>
 <div class="last">
 <div><h3>Clean image at 10%</h3>
-<table><thead><tr><th>Input</th><th>Dim peak</th><th>Detections</th></tr></thead><tbody>
+<table><thead><tr><th>Input</th><th>Darker square’s score</th><th>Detections</th></tr></thead><tbody>
 <tr><td>Original</td><td>{{PEAK}}%</td><td>{{HIGHN}}</td></tr>
 <tr><td>3 × 3 mean</td><td>{{AVG}}%</td><td>{{MEANN}}</td></tr>
 <tr><td>Sharpened</td><td>{{NEW}}%</td><td>{{SHARPN}}</td></tr>
 </tbody></table>
-<p>Clipping at 0 and 255 affects each square differently. The dim square now passes the 10% cutoff.</p></div>
+<p>The mean filter softened the edges. Sharpening increased contrast. Clipping at 0 and 255 affected the two squares differently.</p></div>
 <div><h3>Sharpened images at 10%</h3><div class="test">
 <figure><img alt="Clean sharpened image" src="{{CLEAN}}"><figcaption>Clean &nbsp; {{SHARPN}} detections</figcaption></figure>
 <figure><img alt="Sharpened input with Gaussian noise" src="{{DIRTY}}"><figcaption>Noisy &nbsp; {{DIRTYN}} detections</figcaption></figure></div>
-<p>Only eight corners exist. Sharpening can amplify noise and create false detections.</p></div>
+<p>With noise, Harris marked {{DIRTYN}} points for only eight real corners. More detections do not always mean better accuracy.</p></div>
 </div>
 <footer><span>Gaussian noise, σ = 12 &nbsp; / &nbsp; Sharpening strength 1</span>
 <a id="save" download="Noisy-squares.png" href="{{NOISE}}">Save noisy input</a>
