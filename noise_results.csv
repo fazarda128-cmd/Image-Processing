@@ -1,0 +1,321 @@
+sigma,seed,method,matched,extra,missed
+0,376,Original,4,0,4
+0,376,Mean only,4,0,4
+0,376,Sharpen only,8,0,0
+0,376,Mean then sharpen,8,0,0
+0,377,Original,4,0,4
+0,377,Mean only,4,0,4
+0,377,Sharpen only,8,0,0
+0,377,Mean then sharpen,8,0,0
+0,378,Original,4,0,4
+0,378,Mean only,4,0,4
+0,378,Sharpen only,8,0,0
+0,378,Mean then sharpen,8,0,0
+0,379,Original,4,0,4
+0,379,Mean only,4,0,4
+0,379,Sharpen only,8,0,0
+0,379,Mean then sharpen,8,0,0
+0,380,Original,4,0,4
+0,380,Mean only,4,0,4
+0,380,Sharpen only,8,0,0
+0,380,Mean then sharpen,8,0,0
+0,381,Original,4,0,4
+0,381,Mean only,4,0,4
+0,381,Sharpen only,8,0,0
+0,381,Mean then sharpen,8,0,0
+0,382,Original,4,0,4
+0,382,Mean only,4,0,4
+0,382,Sharpen only,8,0,0
+0,382,Mean then sharpen,8,0,0
+0,383,Original,4,0,4
+0,383,Mean only,4,0,4
+0,383,Sharpen only,8,0,0
+0,383,Mean then sharpen,8,0,0
+0,384,Original,4,0,4
+0,384,Mean only,4,0,4
+0,384,Sharpen only,8,0,0
+0,384,Mean then sharpen,8,0,0
+0,385,Original,4,0,4
+0,385,Mean only,4,0,4
+0,385,Sharpen only,8,0,0
+0,385,Mean then sharpen,8,0,0
+0,386,Original,4,0,4
+0,386,Mean only,4,0,4
+0,386,Sharpen only,8,0,0
+0,386,Mean then sharpen,8,0,0
+0,387,Original,4,0,4
+0,387,Mean only,4,0,4
+0,387,Sharpen only,8,0,0
+0,387,Mean then sharpen,8,0,0
+0,388,Original,4,0,4
+0,388,Mean only,4,0,4
+0,388,Sharpen only,8,0,0
+0,388,Mean then sharpen,8,0,0
+0,389,Original,4,0,4
+0,389,Mean only,4,0,4
+0,389,Sharpen only,8,0,0
+0,389,Mean then sharpen,8,0,0
+0,390,Original,4,0,4
+0,390,Mean only,4,0,4
+0,390,Sharpen only,8,0,0
+0,390,Mean then sharpen,8,0,0
+0,391,Original,4,0,4
+0,391,Mean only,4,0,4
+0,391,Sharpen only,8,0,0
+0,391,Mean then sharpen,8,0,0
+0,392,Original,4,0,4
+0,392,Mean only,4,0,4
+0,392,Sharpen only,8,0,0
+0,392,Mean then sharpen,8,0,0
+0,393,Original,4,0,4
+0,393,Mean only,4,0,4
+0,393,Sharpen only,8,0,0
+0,393,Mean then sharpen,8,0,0
+0,394,Original,4,0,4
+0,394,Mean only,4,0,4
+0,394,Sharpen only,8,0,0
+0,394,Mean then sharpen,8,0,0
+0,395,Original,4,0,4
+0,395,Mean only,4,0,4
+0,395,Sharpen only,8,0,0
+0,395,Mean then sharpen,8,0,0
+6,376,Original,4,0,4
+6,376,Mean only,4,0,4
+6,376,Sharpen only,8,0,0
+6,376,Mean then sharpen,8,0,0
+6,377,Original,4,0,4
+6,377,Mean only,4,0,4
+6,377,Sharpen only,8,0,0
+6,377,Mean then sharpen,8,0,0
+6,378,Original,4,0,4
+6,378,Mean only,4,0,4
+6,378,Sharpen only,8,0,0
+6,378,Mean then sharpen,8,0,0
+6,379,Original,4,0,4
+6,379,Mean only,4,0,4
+6,379,Sharpen only,8,0,0
+6,379,Mean then sharpen,8,0,0
+6,380,Original,4,0,4
+6,380,Mean only,4,0,4
+6,380,Sharpen only,8,0,0
+6,380,Mean then sharpen,8,0,0
+6,381,Original,4,0,4
+6,381,Mean only,4,0,4
+6,381,Sharpen only,8,0,0
+6,381,Mean then sharpen,8,0,0
+6,382,Original,4,0,4
+6,382,Mean only,4,0,4
+6,382,Sharpen only,8,0,0
+6,382,Mean then sharpen,8,0,0
+6,383,Original,4,0,4
+6,383,Mean only,4,0,4
+6,383,Sharpen only,8,0,0
+6,383,Mean then sharpen,8,0,0
+6,384,Original,4,0,4
+6,384,Mean only,4,0,4
+6,384,Sharpen only,8,0,0
+6,384,Mean then sharpen,8,0,0
+6,385,Original,4,0,4
+6,385,Mean only,4,0,4
+6,385,Sharpen only,8,0,0
+6,385,Mean then sharpen,8,0,0
+6,386,Original,4,0,4
+6,386,Mean only,4,0,4
+6,386,Sharpen only,8,0,0
+6,386,Mean then sharpen,8,0,0
+6,387,Original,4,0,4
+6,387,Mean only,4,0,4
+6,387,Sharpen only,8,1,0
+6,387,Mean then sharpen,8,0,0
+6,388,Original,4,0,4
+6,388,Mean only,4,0,4
+6,388,Sharpen only,8,0,0
+6,388,Mean then sharpen,8,0,0
+6,389,Original,4,0,4
+6,389,Mean only,4,0,4
+6,389,Sharpen only,8,0,0
+6,389,Mean then sharpen,8,0,0
+6,390,Original,4,0,4
+6,390,Mean only,4,0,4
+6,390,Sharpen only,8,0,0
+6,390,Mean then sharpen,8,0,0
+6,391,Original,4,0,4
+6,391,Mean only,4,0,4
+6,391,Sharpen only,8,0,0
+6,391,Mean then sharpen,8,0,0
+6,392,Original,4,0,4
+6,392,Mean only,4,0,4
+6,392,Sharpen only,8,0,0
+6,392,Mean then sharpen,8,0,0
+6,393,Original,4,0,4
+6,393,Mean only,4,0,4
+6,393,Sharpen only,8,0,0
+6,393,Mean then sharpen,8,0,0
+6,394,Original,4,0,4
+6,394,Mean only,4,0,4
+6,394,Sharpen only,8,0,0
+6,394,Mean then sharpen,8,0,0
+6,395,Original,4,0,4
+6,395,Mean only,4,0,4
+6,395,Sharpen only,8,0,0
+6,395,Mean then sharpen,8,0,0
+12,376,Original,4,0,4
+12,376,Mean only,4,0,4
+12,376,Sharpen only,8,11,0
+12,376,Mean then sharpen,8,0,0
+12,377,Original,5,0,3
+12,377,Mean only,4,0,4
+12,377,Sharpen only,8,10,0
+12,377,Mean then sharpen,7,0,1
+12,378,Original,4,0,4
+12,378,Mean only,4,0,4
+12,378,Sharpen only,8,11,0
+12,378,Mean then sharpen,8,0,0
+12,379,Original,4,0,4
+12,379,Mean only,4,0,4
+12,379,Sharpen only,8,20,0
+12,379,Mean then sharpen,8,0,0
+12,380,Original,4,0,4
+12,380,Mean only,4,0,4
+12,380,Sharpen only,8,11,0
+12,380,Mean then sharpen,8,0,0
+12,381,Original,4,0,4
+12,381,Mean only,4,0,4
+12,381,Sharpen only,7,16,1
+12,381,Mean then sharpen,7,0,1
+12,382,Original,4,0,4
+12,382,Mean only,4,0,4
+12,382,Sharpen only,8,7,0
+12,382,Mean then sharpen,7,0,1
+12,383,Original,4,0,4
+12,383,Mean only,4,0,4
+12,383,Sharpen only,8,14,0
+12,383,Mean then sharpen,7,0,1
+12,384,Original,4,0,4
+12,384,Mean only,4,0,4
+12,384,Sharpen only,8,15,0
+12,384,Mean then sharpen,8,0,0
+12,385,Original,4,0,4
+12,385,Mean only,4,0,4
+12,385,Sharpen only,8,10,0
+12,385,Mean then sharpen,8,0,0
+12,386,Original,4,0,4
+12,386,Mean only,4,0,4
+12,386,Sharpen only,7,12,1
+12,386,Mean then sharpen,8,0,0
+12,387,Original,4,0,4
+12,387,Mean only,4,0,4
+12,387,Sharpen only,8,24,0
+12,387,Mean then sharpen,8,0,0
+12,388,Original,4,0,4
+12,388,Mean only,4,0,4
+12,388,Sharpen only,8,5,0
+12,388,Mean then sharpen,8,0,0
+12,389,Original,5,0,3
+12,389,Mean only,5,0,3
+12,389,Sharpen only,8,11,0
+12,389,Mean then sharpen,8,0,0
+12,390,Original,4,0,4
+12,390,Mean only,4,0,4
+12,390,Sharpen only,7,20,1
+12,390,Mean then sharpen,8,0,0
+12,391,Original,4,0,4
+12,391,Mean only,4,0,4
+12,391,Sharpen only,8,14,0
+12,391,Mean then sharpen,8,0,0
+12,392,Original,5,0,3
+12,392,Mean only,4,0,4
+12,392,Sharpen only,8,13,0
+12,392,Mean then sharpen,8,0,0
+12,393,Original,4,0,4
+12,393,Mean only,4,0,4
+12,393,Sharpen only,8,6,0
+12,393,Mean then sharpen,8,0,0
+12,394,Original,4,0,4
+12,394,Mean only,4,0,4
+12,394,Sharpen only,8,9,0
+12,394,Mean then sharpen,8,0,0
+12,395,Original,5,0,3
+12,395,Mean only,5,0,3
+12,395,Sharpen only,8,12,0
+12,395,Mean then sharpen,8,0,0
+18,376,Original,4,0,4
+18,376,Mean only,4,0,4
+18,376,Sharpen only,8,115,0
+18,376,Mean then sharpen,7,0,1
+18,377,Original,5,0,3
+18,377,Mean only,4,0,4
+18,377,Sharpen only,7,84,1
+18,377,Mean then sharpen,7,0,1
+18,378,Original,4,0,4
+18,378,Mean only,4,0,4
+18,378,Sharpen only,8,120,0
+18,378,Mean then sharpen,6,0,2
+18,379,Original,4,0,4
+18,379,Mean only,4,0,4
+18,379,Sharpen only,8,178,0
+18,379,Mean then sharpen,8,0,0
+18,380,Original,4,0,4
+18,380,Mean only,4,0,4
+18,380,Sharpen only,8,182,0
+18,380,Mean then sharpen,8,1,0
+18,381,Original,4,0,4
+18,381,Mean only,4,0,4
+18,381,Sharpen only,7,136,1
+18,381,Mean then sharpen,7,0,1
+18,382,Original,4,0,4
+18,382,Mean only,4,0,4
+18,382,Sharpen only,7,123,1
+18,382,Mean then sharpen,7,0,1
+18,383,Original,4,0,4
+18,383,Mean only,4,0,4
+18,383,Sharpen only,8,88,0
+18,383,Mean then sharpen,7,1,1
+18,384,Original,4,0,4
+18,384,Mean only,4,0,4
+18,384,Sharpen only,7,106,1
+18,384,Mean then sharpen,7,0,1
+18,385,Original,4,0,4
+18,385,Mean only,4,0,4
+18,385,Sharpen only,8,129,0
+18,385,Mean then sharpen,8,1,0
+18,386,Original,5,0,3
+18,386,Mean only,4,0,4
+18,386,Sharpen only,7,111,1
+18,386,Mean then sharpen,8,0,0
+18,387,Original,4,0,4
+18,387,Mean only,4,0,4
+18,387,Sharpen only,8,157,0
+18,387,Mean then sharpen,8,0,0
+18,388,Original,4,0,4
+18,388,Mean only,4,0,4
+18,388,Sharpen only,8,104,0
+18,388,Mean then sharpen,8,0,0
+18,389,Original,6,0,2
+18,389,Mean only,5,0,3
+18,389,Sharpen only,8,94,0
+18,389,Mean then sharpen,8,1,0
+18,390,Original,4,0,4
+18,390,Mean only,4,0,4
+18,390,Sharpen only,7,157,1
+18,390,Mean then sharpen,8,0,0
+18,391,Original,4,0,4
+18,391,Mean only,4,0,4
+18,391,Sharpen only,8,134,0
+18,391,Mean then sharpen,8,0,0
+18,392,Original,5,0,3
+18,392,Mean only,4,0,4
+18,392,Sharpen only,7,92,1
+18,392,Mean then sharpen,8,0,0
+18,393,Original,4,0,4
+18,393,Mean only,4,0,4
+18,393,Sharpen only,7,90,1
+18,393,Mean then sharpen,8,0,0
+18,394,Original,4,0,4
+18,394,Mean only,4,0,4
+18,394,Sharpen only,8,163,0
+18,394,Mean then sharpen,8,1,0
+18,395,Original,5,0,3
+18,395,Mean only,5,0,3
+18,395,Sharpen only,8,116,0
+18,395,Mean then sharpen,8,0,0
